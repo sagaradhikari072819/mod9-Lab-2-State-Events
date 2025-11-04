@@ -1,3 +1,8 @@
+Inside the src/Components/ three files CharacterCounter.tsx, StatsDisplay.tsx, TextInput.tsx, and have APP.tsx. Thesre are the files needed to run the application. 
+
+
+
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
