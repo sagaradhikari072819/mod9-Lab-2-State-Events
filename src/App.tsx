@@ -1,16 +1,20 @@
+import { useState } from "react";
 import "./App.css";
-import ColorPicker from "./components/ColorPicker";
-import ContentSwitcher from "./components/ContentSwitcher";
-import Toggle from "./components/Toggler";
+import CharacterCounter from "./components/CharacterCounter";
+import StatsDisplay from "./components/StatsDisplay";
+//import StatsDisplay from './components/StatsDisplay';
+import TextInput from "./components/TextInput";
 
 function App() {
+  const [text, setText] = useState("");
+
+ 
   return (
     <div>
-      <h1>Character Counter App</h1>
-      <ColorPicker />
-      <Toggle/>
-      <ContentSwitcher/>
+     <StatsDisplay showReadingTime={false}/>
+    
     </div>
   );
 }
+
 export default App;

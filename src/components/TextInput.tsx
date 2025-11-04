@@ -1,4 +1,6 @@
-// types/index.ts
+import { useState } from "react";
+import CharacterCounter from "./CharacterCounter";
+
 export interface TextInputProps {
   onTextChange: (text: string) => void;
   placeholder?: string;
@@ -10,15 +12,30 @@ function TextInput({
   placeholder = "",
   initialValue = "",
 }: TextInputProps) {
+  const [text, setText] = useState(initialValue);
+
+  const wordCount = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+  const averWordReadingPerMin = 150;
+  const readingTimeInMin = wordCount / averWordReadingPerMin;
+
+
   return (
-    <div>
+    <div >
+      <CharacterCounter />
+          
       <textarea
-        cols={80}
-        rows={20}
-        onChange={(e) => onTextChange(e.target.value)}
+       className="w-full border max-w-3xl text-xl bg-white p-6 rounded-lg shadow-md mb-5"
         placeholder={placeholder}
-        value={initialValue}
-      />
+        defaultValue={initialValue}
+        onChange={(e) => {
+          setText(e.target.value);
+          onTextChange(e.target.value);
+        }}
+        rows={6}
+      ></textarea>
+     
+
+     
     </div>
   );
 }
